@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 430" width="1120" height="430" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="1120" height="430" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="560" y="38" text-anchor="middle" fill="#0F172A" font-size="20" font-weight="700">Mods 洋葱圈事件拦截机制：一次工具调用如何穿越七道关卡？</text>
+  <text x="560" y="60" text-anchor="middle" fill="#64748B" font-size="12.5">每个 Mod 通过 register(on) 注册 ($, e, next) 钩子 · 外层安检拥有“一票否决权”，不调用 next(e) 即可直接拦截</text>
+
+  <!-- Step 0: Caller -->
+  <rect x="24" y="138" width="128" height="106" rx="10" fill="#FFFFFF" stroke="#64748B" stroke-width="1.8"/>
+  <text x="88" y="170" text-anchor="middle" fill="#0F172A" font-size="14" font-weight="700">模型 / 插件</text>
+  <text x="88" y="192" text-anchor="middle" fill="#334155" font-size="12">发起一次动作</text>
+  <text x="88" y="214" text-anchor="middle" fill="#64748B" font-size="11">如 Bash / Read</text>
+  <text x="88" y="230" text-anchor="middle" fill="#64748B" font-size="11">WebFetch / MCP</text>
+
+  <!-- Arrow 0 -> 1 -->
+  <line x1="152" y1="191" x2="184" y2="191" stroke="#334155" stroke-width="2" marker-end="url(#arr-dark)"/>
+
+  <!-- Layer 1: hipaa-default -->
+  <rect x="186" y="112" width="152" height="158" rx="12" fill="#FEF2F2" stroke="#EF4444" stroke-width="2"/>
+  <text x="262" y="138" text-anchor="middle" fill="#991B1B" font-size="13" font-weight="700">第 1 关 · 最外层</text>
+  <text x="262" y="160" text-anchor="middle" fill="#DC2626" font-size="14" font-weight="700">hipaa-default</text>
+  <text x="262" y="184" text-anchor="middle" fill="#7F1D1D" font-size="11.5">医疗合规总闸</text>
+  <text x="262" y="204" text-anchor="middle" fill="#7F1D1D" font-size="11">封堵管理员禁用的</text>
+  <text x="262" y="220" text-anchor="middle" fill="#7F1D1D" font-size="11">MCP / 工具 / 文件</text>
+  <text x="262" y="246" text-anchor="middle" fill="#B91C1C" font-size="11" font-weight="600">违规即直接拒绝</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="338" y1="191" x2="368" y2="191" stroke="#334155" stroke-width="2" marker-end="url(#arr-dark)"/>
+  <text x="353" y="182" text-anchor="middle" fill="#475569" font-size="10">next</text>
+
+  <!-- Layer 2: sec-default -->
+  <rect x="370" y="112" width="156" height="158" rx="12" fill="#FFF1F2" stroke="#F43F5E" stroke-width="2"/>
+  <text x="448" y="138" text-anchor="middle" fill="#9F1239" font-size="13" font-weight="700">第 2 关 · 企业底座</text>
+  <text x="448" y="160" text-anchor="middle" fill="#E11D48" font-size="14" font-weight="700">sec-default</text>
+  <text x="448" y="184" text-anchor="middle" fill="#881337" font-size="11.5">隔离个人安装插件</text>
+  <text x="448" y="204" text-anchor="middle" fill="#881337" font-size="11">保护组织托管策略</text>
+  <text x="448" y="220" text-anchor="middle" fill="#881337" font-size="11">防止抢跑未审批调用</text>
+  <text x="448" y="246" text-anchor="middle" fill="#BE123C" font-size="11" font-weight="600">越权即直接拦截</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="526" y1="191" x2="556" y2="191" stroke="#334155" stroke-width="2" marker-end="url(#arr-dark)"/>
+  <text x="541" y="182" text-anchor="middle" fill="#475569" font-size="10">next</text>
+
+  <!-- Layer 3: privacy -->
+  <rect x="558" y="112" width="144" height="158" rx="12" fill="#FFF7ED" stroke="#F97316" stroke-width="2"/>
+  <text x="630" y="138" text-anchor="middle" fill="#9A3412" font-size="13" font-weight="700">第 3 关 · 隐私防线</text>
+  <text x="630" y="160" text-anchor="middle" fill="#EA580C" font-size="14" font-weight="700">privacy</text>
+  <text x="630" y="184" text-anchor="middle" fill="#7C2D12" font-size="11.5">防止外发用户邮箱</text>
+  <text x="630" y="204" text-anchor="middle" fill="#7C2D12" font-size="11">拦截作为客户端身份</text>
+  <text x="630" y="220" text-anchor="middle" fill="#7C2D12" font-size="11">泄露的 Git/账号邮箱</text>
+  <text x="630" y="246" text-anchor="middle" fill="#C2410C" font-size="11" font-weight="600">命中即静默拒发</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="702" y1="191" x2="732" y2="191" stroke="#334155" stroke-width="2" marker-end="url(#arr-dark)"/>
+  <text x="717" y="182" text-anchor="middle" fill="#475569" font-size="10">next</text>
+
+  <!-- Layer 4: Functional Mods -->
+  <rect x="734" y="112" width="170" height="158" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+  <text x="819" y="138" text-anchor="middle" fill="#1E40AF" font-size="13" font-weight="700">第 4 关 · 功能增强</text>
+  <text x="819" y="160" text-anchor="middle" fill="#2563EB" font-size="13.5" font-weight="700">功能与观测 Mods</text>
+  <text x="819" y="185" text-anchor="middle" fill="#1E3A8A" font-size="11.5">• agents-md 注入指令</text>
+  <text x="819" y="204" text-anchor="middle" fill="#1E3A8A" font-size="11.5">• diff 刷新变更分屏</text>
+  <text x="819" y="223" text-anchor="middle" fill="#1E3A8A" font-size="11.5">• easel 自动绘制图表</text>
+  <text x="819" y="242" text-anchor="middle" fill="#1E3A8A" font-size="11.5">• telemetry 批量打点</text>
+
+  <!-- Arrow 4 -> 5 -->
+  <line x1="904" y1="191" x2="934" y2="191" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+
+  <!-- Layer 5: Core Engine Execution -->
+  <rect x="936" y="128" width="160" height="126" rx="12" fill="#065F46" stroke="#047857" stroke-width="2"/>
+  <text x="1016" y="162" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">引擎真实执行</text>
+  <text x="1016" y="186" text-anchor="middle" fill="#A7F3D0" font-size="12">Claude Code Core</text>
+  <text x="1016" y="210" text-anchor="middle" fill="#D1FAE5" font-size="11">读写文件 / 执行命令</text>
+  <text x="1016" y="228" text-anchor="middle" fill="#D1FAE5" font-size="11">调用 MCP / 渲染视图</text>
+
+  <!-- Rejection Branch (Bottom) -->
+  <line x1="262" y1="270" x2="262" y2="332" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arr-red)"/>
+  <line x1="448" y1="270" x2="448" y2="332" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arr-red)"/>
+  <line x1="630" y1="270" x2="630" y2="332" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arr-red)"/>
+
+  <rect x="186" y="336" width="516" height="68" rx="10" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.5"/>
+  <text x="444" y="362" text-anchor="middle" fill="#B91C1C" font-size="13.5" font-weight="700">短路拦截机制（Short-Circuit）：无需弹窗询问，直接原路拒绝</text>
+  <text x="444" y="384" text-anchor="middle" fill="#64748B" font-size="12">只要前 3 道安全护盾任一层不调用 next(e)，动作就永远不会触达真实文件系统、网络或终端</text>
+
+  <!-- Return Path Note -->
+  <rect x="734" y="336" width="362" height="68" rx="10" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.5"/>
+  <text x="915" y="362" text-anchor="middle" fill="#065F46" font-size="13.5" font-weight="700">结果回流（后置增强）</text>
+  <text x="915" y="384" text-anchor="middle" fill="#047857" font-size="12">执行结果沿洋葱圈原路返回，触发 diff 刷新与 easel 画图</text>
+</svg>
